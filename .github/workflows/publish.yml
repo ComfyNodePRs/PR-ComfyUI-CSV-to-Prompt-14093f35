@@ -7,12 +7,15 @@ on:
     paths:
       - "pyproject.toml" # Only runs if you change the version in this file
 
+permissions:
+  contents: read
+  id-token: write
+  issues: write
+
 jobs:
   publish:
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      id-token: write
+    if: ${{ github.repository_owner == 'TharindaMarasingha' }}
     steps:
       - uses: actions/checkout@v4
       
